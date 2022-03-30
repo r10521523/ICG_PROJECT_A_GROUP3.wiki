@@ -226,3 +226,114 @@ void LateUpdate(){
 _Creator: 王律涵_
 ## 7. User Interface
 We create Canvas at Hierarchy and that's a scene above the playing mode. Which means before you start playing, you first will see the beginning scene with two button:PLAY,QUIT, and there is always a current score on the left hand side below. After you push PLAY button and you can get start, however if you push QUIT, it will call Finish function to exit the game.If your score minus to 0, you go to GameOver scene with two button:Restart,Quit. If you push Restart button, it will return to beginning scene. And finally if you completely park your car into right parking space, you will go to complete scene with two button:Restart,Quit.
+`
+public class ParkingGameScene : MonoBehaviour
+{
+    public CarEntity Easy;
+    public CarEntity Normal;
+    public CarEntity Hard;
+    static public CarEntity Follow;
+    static public bool isEasy = false;
+    static public bool isNormal = false;
+    static public bool isHard = false;
+    public GameObject GameTitle;
+    public GameObject GameOverTitle;
+    public GameObject GameCompleteTitle;
+    public GameObject PlayButton;
+    public bool IsPlaying = false;
+    public static ParkingGameScene Instance;
+    static public bool choose = false;
+    public GameObject RestartButton;
+    public GameObject QuitButton;
+    // Start is called before the first frame update
+    void Start()
+    {
+        Instance = this;
+        GameTitle.SetActive(true);
+        GameOverTitle.SetActive(false);
+        GameCompleteTitle.SetActive(false);
+        RestartButton.SetActive(false);
+        Debug.Log("Welcome to the parking game, please choose the difficulty to challenge!");
+        Debug.Log("E for Easy; N for Normal; H for Hard");
+
+    }
+    public void GameStart()
+    {
+        IsPlaying = true;
+        GameTitle.SetActive(false);
+        PlayButton.SetActive(false);
+        QuitButton.SetActive(false);
+        
+    }
+    public void GameOver()
+    {
+        IsPlaying = false;
+        GameOverTitle.SetActive(true);
+        RestartButton.SetActive(true);
+        QuitButton.SetActive(true);
+    }
+    public void GameComplete()
+    {
+        IsPlaying = false;
+        GameCompleteTitle.SetActive(true);
+        RestartButton.SetActive(true);
+        QuitButton.SetActive(true);
+    }
+    public void RestartGame()
+    {
+        Application.LoadLevel(Application.loadedLevel);
+    }
+    public void QuitGame()
+    {
+        Finish();
+    }
+    // Update is called once per frame
+    void Finish()
+    {
+        Debug.Log("Try again!");
+        UnityEditor.EditorApplication.isPlaying = false;
+    }
+    void Update()
+    {
+        if (!choose && IsPlaying == true)
+        {
+            if (Input.GetKey(KeyCode.E))
+            {
+                Debug.Log("Now, start the Easy mode.");
+                Debug.Log("Your score is start from 100!");
+                GameObject.Destroy(Normal.gameObject);
+                GameObject.Destroy(Hard.gameObject);
+
+                Follow = Easy;
+                choose = true;
+                isEasy = true;
+            }
+
+            else if (Input.GetKey(KeyCode.N))
+            {
+                Debug.Log("Now, start the Normal mode.");
+                Debug.Log("Your score is start from 120!");
+                GameObject.Destroy(Easy.gameObject);
+                GameObject.Destroy(Hard.gameObject);
+
+                Follow = Normal;
+                choose = true;
+                isNormal = true;
+            }
+
+            else if (Input.GetKey(KeyCode.H))
+            {
+                Debug.Log("Now, start the Hard mode.");
+                Debug.Log("Your score is start from 150!");
+                GameObject.Destroy(Normal.gameObject);
+                GameObject.Destroy(Easy.gameObject);
+
+                Follow = Hard;
+                choose = true;
+                isHard = true;
+            }
+        }
+        
+    }
+}
+`
