@@ -263,9 +263,9 @@ After you push **PLAY** button and you can get start, however if you push **QUIT
 If your score minus to 0, you go to **GameOver** scene with **two button:Restart, Quit**.    
 If you push **Restart** button, it will return to beginning scene.    
 And finally if you completely park your car into right parking space, you will go to complete scene with **two button:Restart, Quit**.  
-GameStart -> GameTitle,PLAY button,QUIT button
-GameOver -> GameOverTitle,Restart button,QUIT button
-GameComplete -> GameCompleteTitle,Restart button,QUIT button
+GameStart -> GameTitle,PLAY button,QUIT button  
+GameOver -> GameOverTitle,Restart button,QUIT button  
+GameComplete -> GameCompleteTitle,Restart button,QUIT button  
 Add **Parking Scene Entity(Script)** on Game Object.  
 Add **all button and title** to **Parking Scene Entity(Script)**  
 ```
