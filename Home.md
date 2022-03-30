@@ -257,11 +257,17 @@ void LateUpdate(){
 }
 ```
 ## 7. User Interface
-We create Canvas at Hierarchy and that's a scene above the playing mode. Which means before you start playing, you first will see the beginning scene with two button:PLAY,QUIT, and there is always a current score on the left hand side below.  
-After you push PLAY button and you can get start, however if you push QUIT, it will call Finish function to exit the game.  
-If your score minus to 0, you go to **GameOver** scene with two button:Restart, Quit.  
-If you push Restart button, it will return to beginning scene.  
-And finally if you completely park your car into right parking space, you will go to complete scene with two button:Restart, Quit.
+We create **Canvas** at Hierarchy and that's a scene above the playing mode.  
+Which means before you start playing, you first will see the beginning scene with **two button:PLAY,QUIT**, and there is always a current score on the left hand side below.    
+After you push **PLAY** button and you can get start, however if you push **QUIT**, it will call **Finish function** to exit the game.    
+If your score minus to 0, you go to **GameOver** scene with **two button:Restart, Quit**.    
+If you push **Restart** button, it will return to beginning scene.    
+And finally if you completely park your car into right parking space, you will go to complete scene with **two button:Restart, Quit**.  
+GameStart -> GameTitle,PLAY button,QUIT button
+GameOver -> GameOverTitle,Restart button,QUIT button
+GameComplete -> GameCompleteTitle,Restart button,QUIT button
+Add **Parking Scene Entity(Script)** on Game Object.  
+Add **all button and title** to **Parking Scene Entity(Script)**  
 ```
     public GameObject GameTitle;
     public GameObject GameOverTitle;
