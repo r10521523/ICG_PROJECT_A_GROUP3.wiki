@@ -73,14 +73,12 @@ void FixedUpdate(){
 ```
 _Creator: 王律涵_
 ## 2. Obstacle
-All of the objerct which will become obstacle to the car will turn red whlie get collision with the car and turn back to it's original color while the car leave.
-
-Straight space ->  line*2.
-Horizontal space -> line*2.
-Block -> roadblock*5.
-
-Add **Obstacle Entity(Script)**, **Box Collider 2D**,**Rigidbody 2D** on roadblock.    
-Add **Obstacle Entity(Script)**, **Box Collider 2D** on line.
+All of the objerct which will become obstacle to the car will turn red whlie get collision with the car and turn back to it's original color while the car leave.  
+Straight space ->  line*2.  
+Horizontal space -> line*2.  
+Block -> roadblock*5.  
+Add **Obstacle Entity(Script)**, **Box Collider 2D**,**Rigidbody 2D** on roadblock.      
+Add **Obstacle Entity(Script)**, **Box Collider 2D** on line.  
  ```
 SpriteRenderer m_TargetRenderer;
     Color origin = new Color();
