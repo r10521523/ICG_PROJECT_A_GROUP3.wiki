@@ -224,4 +224,5 @@ void LateUpdate(){
 }
 ```
 _Creator: 王律涵_
-## 7. Restart
+## 7. User Interface
+We create Canvas at Hierarchy and that's a scene above the playing mode. Which means before you start playing, you first will see the beginning scene with two button:PLAY,QUIT, and there is always a current score on the left hand side below( for ea After you push PLAY button and you can get start, however if you push QUIT, it will call Finish function to exit the game.If your score
