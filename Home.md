@@ -359,7 +359,7 @@ We create Canvas at Hierarchy and that's a scene above the playing mode. Which m
         
     }
 ```
-Gameover while your score becomes zero
+**Gameover** while your score becomes zero
 ```
 private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -372,7 +372,7 @@ private void OnCollisionEnter2D(Collision2D collision)
         }
     }
 ```
-GameComplete while you parking in the right parking space
+**GameComplete** while you parking in the right parking space
 ```
 void Update()
     {
