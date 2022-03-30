@@ -8,6 +8,8 @@ Try to get as many points as possible before reaching the target parking grid!!!
 ## Complete the game and check your final points!
 If you want to complete the game, you have to park the car into the corresponding parking grid!   
 After complete, you can check your total points and decide to restart the game or quit the game.
+  
+_Editor:王律涵_
 # Entity Design
 ## 1. Car
 ### Set Car
