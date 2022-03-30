@@ -98,9 +98,9 @@ SpriteRenderer m_TargetRenderer;
     }
 ```
 ## 3. Barrel
-There are four barrels separated around the scene, if you eat a barrel you can add 10 points into your score,and the barrel will disappear.
-Add **Check Point(Script)**, **Box Collider 2D** on barrel*4.
-Add **CarEntity(Script)**, **PointEntity(Script)**, **Rigidbody2D** on Car.
+There are four barrels separated around the scene, if you eat a barrel you can add 10 points into your score,and the barrel will disappear.  
+Add **Check Point(Script)**, **Box Collider 2D** on barrel*4.  
+Add **CarEntity(Script)**, **PointEntity(Script)**, **Rigidbody2D** on Car.  
 ```
 public class CheckPoint : MonoBehaviour
 {
