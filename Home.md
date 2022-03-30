@@ -71,7 +71,6 @@ void FixedUpdate(){
         this.transform.Translate(Vector3.right * m_DeltaMovement);
     }  
 ```
-_Creator: 王律涵_
 ## 2. Obstacle
 All of the objerct which will become obstacle to the car will turn red whlie get collision with the car and turn back to it's original color while the car leave.  
 Straight space ->  line*2.  
@@ -174,9 +173,6 @@ Add **Entrance Entity(Script)**, **Box Collider 2D** on entrance.
 Add **Obstacle Entity(Script)**, **Box Collider 2D** on line.
   
 **Parking Grid Entity_difficulty(Script)** is very similar to **Box Entity(Script)**, except that it will complete the game after parking the car.  
-  
-_Creator: 王律涵_
-
 ## 5. Difficulty 
 You have to choose the difficulty before starting the game.  
 We create the **Parking Game Scene(Script)** below to judge and remember which difficulty the player chooses.
@@ -230,7 +226,6 @@ void Update(){
     }
 }
 ```
-_Creator: 王律涵_
 ## 6. Tracing Camera
 We edit **Tracing Camera Entity(Script)** to set the tracing camera on the car which the player decide to control after choosing the difficulty.
 ```
@@ -261,7 +256,6 @@ void LateUpdate(){
     }
 }
 ```
-_Creator: 王律涵_
 ## 7. User Interface
 We create Canvas at Hierarchy and that's a scene above the playing mode. Which means before you start playing, you first will see the beginning scene with two button:PLAY,QUIT, and there is always a current score on the left hand side below. After you push PLAY button and you can get start, however if you push QUIT, it will call Finish function to exit the game.If your score minus to 0, you go to GameOver scene with two button:Restart,Quit. If you push Restart button, it will return to beginning scene. And finally if you completely park your car into right parking space, you will go to complete scene with two button:Restart,Quit.
 ```
