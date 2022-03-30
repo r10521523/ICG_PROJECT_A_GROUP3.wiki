@@ -73,7 +73,27 @@ void FixedUpdate(){
 ```
 _Creator: 王律涵_
 ## 2. Obstacle
+All of the objerct which will become obstacle to the car will turn red whlie get collision with the car and turn back to it's original color while the car leave.
+ ```
+SpriteRenderer m_TargetRenderer;
+    Color origin = new Color();
+    void Start()
+    {
+        m_TargetRenderer = this.GetComponent<SpriteRenderer>();
+        origin = m_TargetRenderer.color;
+    }
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        
+        m_TargetRenderer.color = Color.red;
+    }
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        m_TargetRenderer.color = origin;
+    }
+```
 ## 3. Barrel
+
 ## 4. Parking Grid
 There are two types of parking spaces: one for scoring and one for completing the game.
 ### Scoring Parking Grid
@@ -226,15 +246,7 @@ void LateUpdate(){
 _Creator: 王律涵_
 ## 7. User Interface
 We create Canvas at Hierarchy and that's a scene above the playing mode. Which means before you start playing, you first will see the beginning scene with two button:PLAY,QUIT, and there is always a current score on the left hand side below. After you push PLAY button and you can get start, however if you push QUIT, it will call Finish function to exit the game.If your score minus to 0, you go to GameOver scene with two button:Restart,Quit. If you push Restart button, it will return to beginning scene. And finally if you completely park your car into right parking space, you will go to complete scene with two button:Restart,Quit.
-```public class ParkingGameScene : MonoBehaviour
-{
-    public CarEntity Easy;
-    public CarEntity Normal;
-    public CarEntity Hard;
-    static public CarEntity Follow;
-    static public bool isEasy = false;
-    static public bool isNormal = false;
-    static public bool isHard = false;
+```
     public GameObject GameTitle;
     public GameObject GameOverTitle;
     public GameObject GameCompleteTitle;
@@ -244,7 +256,7 @@ We create Canvas at Hierarchy and that's a scene above the playing mode. Which m
     static public bool choose = false;
     public GameObject RestartButton;
     public GameObject QuitButton;
-    // Start is called before the first frame update
+    
     void Start()
     {
         Instance = this;
@@ -286,7 +298,7 @@ We create Canvas at Hierarchy and that's a scene above the playing mode. Which m
     {
         Finish();
     }
-    // Update is called once per frame
+    
     void Finish()
     {
         Debug.Log("Try again!");
@@ -334,4 +346,35 @@ We create Canvas at Hierarchy and that's a scene above the playing mode. Which m
         }
         
     }
+```
+Gameover while your score becomes zero
+```
+private void OnCollisionEnter2D(Collision2D collision)
+    {
+        point -= 10;
+        ScoreText.text = "Score: " + point;
+        if (point == 0)
+        {
+            ScoreText.text = "Score: " + point;
+            ParkingGameScene.Instance.GameOver();
+        }
+    }
+```
+GameComplete while you parking in the right parking space
+```
+void Update()
+    {
+        if (wheel_count == 4 && EntranceEntity.leave)
+        {
+            if (once)
+            {
+                Debug.Log("Congratulation! You complete the game!");
+                Debug.Log("Your final point now is " + PointEntity.point + "!!!");
+                ParkingGameScene.Instance.GameComplete();
+                foreach (SpriteRenderer r in m_Renderders)
+                {
+                    r.color = Color.yellow;
+                }
+                once = false;
+            }
 ```
