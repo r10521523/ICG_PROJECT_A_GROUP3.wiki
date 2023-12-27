@@ -399,15 +399,5 @@ void Update()
                 }
                 once = false;
             }
-```
-# Works Assignment
-## Works for 王律涵
-* Cars choosen for different difficulty 
-* Different parking spaces coresponding to different difficulty.
-* Detection on the parking spaces whether you completely parking in the right position.
-* Tracing camera traces on corresponding car.
-## Works for 張奕棠
-* User Interface( Beginning , GameOver, GameComplete Scene)
-* Score Board
-* Parking lot beautification
+
 
